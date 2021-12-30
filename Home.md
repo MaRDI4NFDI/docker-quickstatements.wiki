@@ -9,7 +9,6 @@ For an example of a working installation of Quickstatements, see:  https://tools
 The problem this fork is trying to solve is that Quickstatements does not integrate correctly with the [Wikibase Docker bundle](https://github.com/wmde/wikibase-docker/blob/1d06a628e36d1b44063ba0b829a395813fdb520a/quickstatements/README.md). Several problems are discussed [here](https://phabricator.wikimedia.org/T267812) and [here](https://phabricator.wikimedia.org/T234827).
 
 To do
-* Add a minimal working example using Docker containers
 * Document the authentication process and the required configuration parameters
 * Document batch import installation and usage
 
@@ -22,4 +21,13 @@ git clone git@github.com:MaRDI4NFDI/docker-quickstatements.git
 cd docker-quickstatements
 docker build -t ghcr.io/mardi4nfdi/docker-quickstatements:master .
 ```
-
+## Example
+* Open the wiki (http://localhost:8081), create a new property of type "string"
+* Open the quickstatements page (http://localhost:8841)
+* Click on "Login", authentify, allow
+* Click on "new batch", attempt to import this
+```
+qid,P1,Len,#
+,'zzzzzzzzz',swMATH,initial csv import 2021-12-17
+```
+(Note that strings are best enclosed in single quotes)
